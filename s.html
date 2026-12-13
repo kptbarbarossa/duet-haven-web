@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İkili Sığınak — Şifreli Zarf Açılıyor</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      background: #F6EFE8;
+      color: #261B17;
+    }
+    .card {
+      max-width: 380px;
+      width: 100%;
+      background: #FFFDF9;
+      border: 1px solid rgba(92, 73, 65, 0.15);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(38, 27, 23, 0.08);
+    }
+    h1 { font-size: 19px; margin: 0 0 8px; }
+    p { font-size: 13.5px; line-height: 1.5; color: #5C4941; margin: 0 0 18px; }
+    a.btn {
+      display: inline-block;
+      background: #B6543E;
+      color: #FFFDF9;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 13px 22px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>İkili Sığınak Açılıyor...</h1>
+    <p id="statusText">Uçtan uca şifreli sığınak zarfı hiçbir sunucuya uğramadan doğrudan telefonunuzdaki uygulamaya aktarılıyor.</p>
+    <a id="openAppBtn" class="btn" href="duethaven://">İkili Sığınak'ta Aç</a>
+  </div>
+  <script>
+    (function () {
+      var rawHash = window.location.hash ? window.location.hash.slice(1) : '';
+      var targetDeepLink = 'duethaven://';
+      if (rawHash.indexOf('seal=') === 0) {
+        var encodedSeal = rawHash.slice(5);
+        try { targetDeepLink = 'duethaven://seal?' + decodeURIComponent(encodedSeal); }
+        catch (e) { targetDeepLink = 'duethaven://seal?' + encodedSeal; }
+      } else if (rawHash.indexOf('join=') === 0) {
+        var encodedJoin = rawHash.slice(5);
+        try { targetDeepLink = 'duethaven://join?' + decodeURIComponent(encodedJoin); }
+        catch (e) { targetDeepLink = 'duethaven://join?' + encodedJoin; }
+      }
+      var btn = document.getElementById('openAppBtn');
+      if (btn) btn.setAttribute('href', targetDeepLink);
+      if (targetDeepLink !== 'duethaven://') {
+        setTimeout(function () { window.location.replace(targetDeepLink); }, 60);
+      }
+    })();
+  </script>
+</body>
+</html>

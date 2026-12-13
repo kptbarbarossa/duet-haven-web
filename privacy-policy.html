@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İkili Sığınak (Duet Haven) — Sıfır Veri Gizlilik Beyanı</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: #F6EFE8;
+      color: #1D1613;
+      max-width: 680px;
+      margin: 48px auto;
+      padding: 0 24px;
+      line-height: 1.65;
+    }
+    .card {
+      background: #FFFBF7;
+      border: 1px solid #E5D9CC;
+      border-radius: 24px;
+      padding: 32px;
+    }
+    h1 { font-size: 1.6rem; margin-top: 0; letter-spacing: -0.02em; }
+    h2 { font-size: 1.1rem; margin-top: 24px; }
+    a { color: #A6492A; }
+    .badge {
+      display: inline-block;
+      background: #E7F0EA;
+      color: #2E543C;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Veri Toplanmıyor · Zero Data Collected</span>
+    <h1>İkili Sığınak (Duet Haven) Gizlilik Beyanı</h1>
+    <p><strong>Son Güncelleme:</strong> Aralık 2026</p>
+    <p>İkili Sığınak, kullanıcılarından <strong>hiçbir kişisel veri toplamayan, işlemeyen ve hiçbir geliştirici sunucusuna iletmeyen</strong> %100 cihaz-içi (on-device) bir uygulamadır.</p>
+
+    <h2>1. Sunucu, Bulut Kaydı ve Yurt Dışı Veri Aktarımı Yoktur (KVKK &amp; GDPR)</h2>
+    <p>Uygulama içinde oluşturduğunuz hitap adı, günlük ritüeller, ortak oda dekorasyonu, Günün Sorusu yanıtları, mühürlü notlar ve sembolik İç Mevsim seçimleriniz yalnızca sizin kendi cihazınızın yerel belleğinde saklanır. 6 haneli Sığınak Kodunuz cihazınızın güvenli anahtar deposunda (iOS Keychain / Android Keystore) tutulur. <strong>İç Mevsim</strong> özelliği tıbbi veya sağlık verisi işlemez; yalnızca cihaz içinde tutulan sembolik enerji etiketidir. Geliştiriciye ait hiçbir sunucuya kişisel veri, IP adresi veya bildirim belirteci gönderilmez; bu nedenle KVKK (6698) ve GDPR kapsamında yurt dışına kişisel veri aktarımı gerçekleşmez.</p>
+
+    <h2>2. Cihazdan Cihaza (%100 Sunucusuz) Eşitleme Nasıl Çalışır?</h2>
+    <p>Partnerinizle paylaştığınız güncellemeler üç tamamen sunucusuz yöntemle gerçekleşir: (a) Aynı yerel Wi-Fi ağında mDNS (<code>_duethaven._tcp</code>) ve uçtan uca şifreli yerel TCP soketi üzerinden doğrudan cihazdan cihaza (P2P), (b) yan yanayken tamamen çevrimdışı kamera QR kodu ile veya (c) Sığınak Kodu ile cihazınızda PBKDF2-HMAC-SHA256 + 128-bit HMAC doğrulamasıyla şifrelenmiş <code>duethaven://seal</code> Mühürlü Zarf bağlantısını ya da <code>.duetseal</code> dosyasını kendi seçtiğiniz mesajlaşma uygulaması (AirDrop, iMessage, WhatsApp vb.) üzerinden bizzat göndermenizle. Geliştirici bu paketleri asla görmez ve aracılık etmez.</p>
+
+    <h2>3. Üçüncü Parti Analitik, Reklam ve Takip SDK'sı Yoktur</h2>
+    <p>Uygulamada hiçbir analitik, reklam, çökme izleme veya üçüncü parti abonelik takip yazılımı yer almaz. Uygulama içi satın almalar (Duet Pass) doğrudan Apple App Store (StoreKit 2) ve Google Play Billing tarafından işlenir.</p>
+
+    <h2>4. Verilerinizi Silme</h2>
+    <p>Uygulama içindeki <em>Atölye → Sıfır Veri Güvencesi → Cihazdaki Sığınağı ve Tüm Yerel Verileri Sıfırla</em> düğmesine dokunduğunuzda veya uygulamayı cihazınızdan kaldırdığınızda tüm yerel verileriniz ve güvenli anahtar deponuzdaki Sığınak Kodunuz anında ve kalıcı olarak silinir.</p>
+
+    <h2>5. İletişim ve Yasal Metinler</h2>
+    <p>Gizlilikle ilgili sorularınız için: <a href="mailto:privacy@duethaven.app">privacy@duethaven.app</a></p>
+    <p>Ayrıca bkz: <a href="./terms-of-use.html">Kullanım Koşulları (EULA)</a></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İkili Sığınak — Sığınağa Katıl</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: #F6EFE8;
+      color: #1D1613;
+      max-width: 520px;
+      margin: 48px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .card {
+      background: #FFFBF7;
+      border: 1px solid #E5D9CC;
+      border-radius: 28px;
+      padding: 32px 24px;
+    }
+    .code {
+      display: inline-block;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      padding: 12px 22px;
+      border-radius: 18px;
+      background: #F4EAE0;
+      color: #A6492A;
+      margin: 16px 0;
+    }
+    a.open-btn {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 15px 20px;
+      border-radius: 18px;
+      background: #C4603C;
+      color: #FFFBF7;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 12px;
+    }
+    .note { color: #6B5D54; font-size: 0.88rem; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>İkili Sığınak Daveti</h1>
+    <p id="desc">Ortak sığınak odanıza bağlanmak için aşağıdaki düğmeye dokun.</p>
+    <div id="codeBox" class="code" style="display:none;"></div>
+    <a id="openLink" class="open-btn" href="duethaven://join">İkili Sığınak’ta Aç</a>
+    <p class="note">
+      Uygulama henüz yüklü değilse App Store veya Google Play’den <strong>İkili Sığınak</strong> uygulamasını indirip yukarıdaki 6 haneli kodu girebilirsin.
+    </p>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = (params.get('code') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6);
+      var mode = params.get('mode') === 'bestie' ? 'bestie' : 'couple';
+      var seal = params.get('p');
+      var target = 'duethaven://join';
+      if (seal) {
+        target = 'duethaven://seal' + window.location.search;
+      } else if (code.length === 6) {
+        target = 'duethaven://join?code=' + encodeURIComponent(code) + '&mode=' + encodeURIComponent(mode);
+        var box = document.getElementById('codeBox');
+        box.textContent = code;
+        box.style.display = 'inline-block';
+      }
+      document.getElementById('openLink').href = target;
+      if (code.length === 6 || seal) {
+        setTimeout(function () { window.location.href = target; }, 350);
+      }
+    })();
+  </script>
+</body>
+</html>
