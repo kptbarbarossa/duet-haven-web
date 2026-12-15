@@ -3,66 +3,186 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>İkili Sığınak — Şifreli Zarf Açılıyor</title>
+  <title>Odamız · Our Haven</title>
   <style>
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
       background: #F6EFE8;
-      color: #261B17;
+      color: #1D1613;
+      max-width: 520px;
+      margin: 48px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      text-align: center;
     }
     .card {
-      max-width: 380px;
-      width: 100%;
-      background: #FFFDF9;
-      border: 1px solid rgba(92, 73, 65, 0.15);
-      border-radius: 26px;
-      padding: 26px 22px;
-      text-align: center;
-      box-shadow: 0 14px 36px rgba(38, 27, 23, 0.08);
+      background: #FFFBF7;
+      border: 1px solid #E5D9CC;
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 10px 30px rgba(44, 30, 47, 0.06);
     }
-    h1 { font-size: 19px; margin: 0 0 8px; }
-    p { font-size: 13.5px; line-height: 1.5; color: #5C4941; margin: 0 0 18px; }
-    a.btn {
-      display: inline-block;
-      background: #B6543E;
-      color: #FFFDF9;
-      text-decoration: none;
+    .eyebrow {
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 14.5px;
-      padding: 13px 22px;
-      border-radius: 999px;
+      letter-spacing: 0.08em;
+      color: #3E6950;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
+    h1 {
+      font-size: 1.5rem;
+      margin: 4px 0 8px;
+    }
+    .code {
+      display: inline-block;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      padding: 12px 22px;
+      border-radius: 18px;
+      background: #F4EAE0;
+      color: #A6492A;
+      margin: 16px 0 8px;
+      cursor: pointer;
+    }
+    .copy-hint {
+      font-size: 0.8rem;
+      color: #6B5D54;
+      margin: 0 0 14px;
+    }
+    a.open-btn {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 15px 20px;
+      border-radius: 18px;
+      background: #A6492A;
+      color: #FFFBF7;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 12px;
+    }
+    .stores {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stores a {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid #E5D9CC;
+      background: #FAF5EE;
+      color: #1D1613;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .note { color: #6B5D54; font-size: 0.86rem; margin-top: 16px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>İkili Sığınak Açılıyor...</h1>
-    <p id="statusText">Uçtan uca şifreli sığınak zarfı hiçbir sunucuya uğramadan doğrudan telefonunuzdaki uygulamaya aktarılıyor.</p>
-    <a id="openAppBtn" class="btn" href="duethaven://">İkili Sığınak'ta Aç</a>
+    <div class="eyebrow" id="eyebrow">ODAMIZ · ORTAK SIĞINAK</div>
+    <h1 id="title">Odamız Daveti</h1>
+    <p id="desc">Ortak odanıza bağlanmak için aşağıdaki düğmeye dokun.</p>
+    <div id="codeBox" class="code" style="display:none;" title="Kopyala"></div>
+    <p id="copyHint" class="copy-hint" style="display:none;">Kodu kopyalamak için dokun</p>
+    <a id="openLink" class="open-btn" href="duethaven://join">Odamız’da Aç</a>
+    <div class="stores">
+      <a href="https://apps.apple.com/app/id6846787532">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=app.duethaven.sanctuary">Google Play</a>
+    </div>
+    <p class="note" id="note">
+      Uygulama henüz yüklü değilse yukarıdan indirip 6 haneli kodu girebilirsin.
+    </p>
   </div>
   <script>
     (function () {
-      var rawHash = window.location.hash ? window.location.hash.slice(1) : '';
-      var targetDeepLink = 'duethaven://';
-      if (rawHash.indexOf('seal=') === 0) {
-        var encodedSeal = rawHash.slice(5);
-        try { targetDeepLink = 'duethaven://seal?' + decodeURIComponent(encodedSeal); }
-        catch (e) { targetDeepLink = 'duethaven://seal?' + encodedSeal; }
-      } else if (rawHash.indexOf('join=') === 0) {
-        var encodedJoin = rawHash.slice(5);
-        try { targetDeepLink = 'duethaven://join?' + decodeURIComponent(encodedJoin); }
-        catch (e) { targetDeepLink = 'duethaven://join?' + encodedJoin; }
+      var isTr = /^tr/i.test(navigator.language || '');
+      if (!isTr) {
+        document.documentElement.lang = 'en';
+        document.getElementById('eyebrow').textContent = 'OUR HAVEN · PRIVATE SANCTUARY';
+        document.getElementById('title').textContent = 'Our Haven Invite';
+        document.getElementById('desc').textContent = 'Tap below to open your shared room in Our Haven.';
+        document.getElementById('copyHint').textContent = 'Tap code to copy';
+        document.getElementById('openLink').textContent = 'Open in Our Haven';
+        document.getElementById('note').textContent = 'Don’t have the app yet? Download it above and enter the 6-character code.';
       }
-      var btn = document.getElementById('openAppBtn');
-      if (btn) btn.setAttribute('href', targetDeepLink);
-      if (targetDeepLink !== 'duethaven://') {
-        setTimeout(function () { window.location.replace(targetDeepLink); }, 60);
+
+      var rawHash = (window.location.hash || '').replace(/^#/, '');
+      var searchParams = new URLSearchParams(window.location.search || '');
+
+      var target = '';
+      var code = '';
+      var mode = 'couple';
+      var fromName = '';
+      var isSeal = false;
+
+      // 1. Check #seal=... (encrypted zero-server envelope in hash)
+      if (/^seal=/i.test(rawHash)) {
+        var encodedSeal = rawHash.slice(5);
+        var decodedSeal = encodedSeal;
+        try { decodedSeal = decodeURIComponent(encodedSeal); } catch (e) {}
+        if (decodedSeal.indexOf('duethaven://seal?') === 0) {
+          target = decodedSeal;
+        } else {
+          target = 'duethaven://seal?' + decodedSeal.replace(/^\?/, '');
+        }
+        isSeal = true;
+      }
+      // 2. Check #join=... (1-tap WhatsApp pairing invite in hash)
+      else if (/^join=/i.test(rawHash)) {
+        var encodedJoin = rawHash.slice(5);
+        var decodedJoin = encodedJoin;
+        try { decodedJoin = decodeURIComponent(encodedJoin); } catch (e) {}
+        var joinParams = new URLSearchParams(decodedJoin.replace(/^\?/, ''));
+        code = (joinParams.get('code') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6);
+        mode = joinParams.get('mode') === 'bestie' ? 'bestie' : 'couple';
+        fromName = (joinParams.get('from') || '').trim().slice(0, 40);
+      }
+      // 3. Fallback: query string ?p=... (seal) or ?code=... (join)
+      else if (searchParams.get('p') || searchParams.get('v')) {
+        target = 'duethaven://seal' + window.location.search;
+        isSeal = true;
+      } else if (searchParams.get('code')) {
+        code = (searchParams.get('code') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6);
+        mode = searchParams.get('mode') === 'bestie' ? 'bestie' : 'couple';
+        fromName = (searchParams.get('from') || '').trim().slice(0, 40);
+      }
+
+      if (isSeal) {
+        document.getElementById('title').textContent = isTr ? 'Şifreli Odamız Zarfı' : 'Encrypted Our Haven Seal';
+        document.getElementById('desc').textContent = isTr
+          ? 'Partnerinden gelen şifreli güncellemeyi açmak için dokun.'
+          : 'Tap below to open the encrypted update from your partner.';
+      } else if (code.length === 6) {
+        target = 'duethaven://join?code=' + encodeURIComponent(code) + '&mode=' + encodeURIComponent(mode);
+        if (fromName) {
+          target += '&from=' + encodeURIComponent(fromName);
+          document.getElementById('title').textContent = isTr
+            ? (fromName + ' seni Odamız’a davet etti')
+            : (fromName + ' invited you to Our Haven');
+        }
+        var box = document.getElementById('codeBox');
+        var hint = document.getElementById('copyHint');
+        box.textContent = code;
+        box.style.display = 'inline-block';
+        hint.style.display = 'block';
+        box.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () {
+              hint.textContent = isTr ? 'Kod kopyalandı ✓' : 'Code copied ✓';
+            }).catch(function () {});
+          }
+        });
+      }
+
+      var openBtn = document.getElementById('openLink');
+      if (target) {
+        openBtn.href = target;
+        setTimeout(function () { window.location.href = target; }, 250);
       }
     })();
   </script>
